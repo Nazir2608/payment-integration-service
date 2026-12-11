@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Integration Demo</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://js.stripe.com/v3/" defer></script>
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+<main class="container">
+
+    <header>
+        <h1>Payment Integration Demo</h1>
+        <p class="subtitle">
+            Stripe test mode · Card <strong>4242 4242 4242 4242</strong> · any future date · any CVC
+        </p>
+        <div class="status">
+            <span id="status-dot" class="status-dot neutral"></span>
+            <span id="status-text">Loading...</span>
+        </div>
+    </header>
+
+    <!-- Step 1: choose items and create an order -->
+    <section class="card">
+        <h2>1. Create order</h2>
+        <form id="order-form">
+            <div id="menu" class="menu"></div>
+            <div class="total">Total: <strong id="order-total">$0.00</strong></div>
+            <button type="submit" id="create-order" class="btn primary">Create order</button>
+        </form>
+    </section>
+
+    <!-- Step 2: start payment and enter card details -->
+    <section class="card">
+        <h2>2. Pay</h2>
+        <button type="button" id="pay-button" class="btn" disabled>Start payment</button>
+
+        <form id="payment-form" hidden>
+            <div id="payment-element"></div>
+            <button type="submit" id="submit-payment" class="btn primary" disabled>Pay now</button>
+        </form>
+    </section>
+
+    <!-- Step 3: verify the status stored in the backend -->
+    <section class="card">
+        <h2>3. Verify</h2>
+        <div class="actions">
+            <button type="button" id="verify-button" class="btn" disabled>Check order status</button>
+            <button type="button" id="refund-button" class="btn danger" disabled>Refund</button>
+        </div>
+        <pre id="order-details">No order yet</pre>
+    </section>
+
+    <!-- Raw API responses, useful for learning -->
+    <section class="card">
+        <h2>API response</h2>
+        <pre id="api-response">—</pre>
+    </section>
+
+</main>
+</body>
+</html>

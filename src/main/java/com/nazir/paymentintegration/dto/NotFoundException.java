@@ -1,4 +1,7 @@
 package com.nazir.paymentintegration.dto;
 
-public record StripeConfigResponse(String publishableKey) {
+public class NotFoundException extends RuntimeException {
+    public NotFoundException(String message) {
+        super(message);
+    }
 }

@@ -1,4 +1,7 @@
 package com.nazir.paymentintegration.exception;
 
-public class fghj {
+public class NotFoundException extends RuntimeException {
+    public NotFoundException(String message) {
+        super(message);
+    }
 }

@@ -1,4 +1,4 @@
 package com.nazir.paymentintegration.dto;
 
-public class gh {
+public record PaymentIntentResponse(String paymentIntentId, String clientSecret, String status) {
 }
